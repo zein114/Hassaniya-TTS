@@ -1,0 +1,5 @@
+omnivoice[lora] @ git+https://github.com/k2-fsa/OmniVoice.git@4d5ed0f0621507e8aebd4560bde316549e85c553
+imageio-ffmpeg
+faster-whisper==1.2.1
+transformers==5.24.1
+peft==0.22.0

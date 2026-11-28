@@ -1,0 +1,14 @@
+# Model and dataset selection
+
+| Model | Architecture and compute | Upstream licensing | Role |
+| --- | --- | --- | --- |
+| [Meta MMS Arabic](https://huggingface.co/facebook/mms-tts-ara) | Character-based, end-to-end VITS. Published safetensors file is about 145 MB. CPU inference is feasible. | CC BY-NC 4.0 checkpoint | Low-compute Arabic baseline. Hassaniya-specific coverage is unverified and the Arabic character inventory limits spelling coverage. |
+| [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | 0.6B diffusion language model over Higgs acoustic codes. Main F32 checkpoint is 2.45 GB, plus the audio tokenizer. Single NVIDIA GPU LoRA is the adaptation target. | Apache-2.0 code and CC BY-NC weights | Official training code has LoRA, checkpoint resume, and language-agnostic inference. The published list includes Moroccan Arabic and omits Hassaniya. |
+| [Chatterbox Multilingual](https://github.com/resemble-ai/chatterbox) | 500M-class T3 acoustic transformer with S3Gen. GPU is preferable for synthesis and adaptation. | MIT upstream source and [multilingual checkpoint listing](https://huggingface.co/ResembleAI/chatterbox) | Supports Arabic. Hassaniya coverage and a first-party adaptation path were unverified. |
+| [A3S](https://huggingface.co/MahmoudIbrahim/A3S) | 0.6B Qwen3-TTS codec-language-model derivative. Authors report tests on an A10 GPU. | Apache-2.0 checkpoint listing | Available Arabic dialects are Saudi and Emirati, plus MSA. Lower priority for this prototype. |
+
+The selected adaptation candidate is OmniVoice using the upstream LoRA implementation. The initial experiment freezes pretrained audio embeddings and heads to limit GPU memory and reduce the risk of degrading the acoustic model on the small dataset. The same language-agnostic setting is used for training and adapter inference. A Moroccan Arabic prompt may be evaluated separately on the baseline.
+
+[MauriAI Hassaniya Read Speech v1](https://huggingface.co/datasets/MauriAI-lab/hassaniya-read-speech-v1) has 900 human recordings, 4.355 hours and five speakers. One speaker accounts for about 81% of stated duration. The maintainer publishes the material under CC BY-NC 4.0. The dataset card discloses residual text–speech mismatches, orthographic variation, and limitations on provenance and rights. Use for noncommercial research, attribute the release, and check competition and downstream terms before weight redistribution.
+
+[MauriAI Hassaniya Speech Test v1](https://huggingface.co/datasets/MauriAI-lab/hassaniya-speech-test-v1) is a separate media-derived ASR evaluation set. It is excluded from training for this project. [Hassaniya GPT](https://huggingface.co/datasets/seyid22/Hassaniya-GPT) is a parallel text resource, so it supplies no audio–text training pairs. The submitted historical video is evaluation-only.

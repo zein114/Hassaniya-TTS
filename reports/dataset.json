@@ -1,0 +1,29 @@
+{
+  "train": {
+    "clips": 719,
+    "seconds": 11845.61,
+    "speakers": {
+      "speaker_02": 716,
+      "speaker_04": 2,
+      "speaker_03": 1
+    }
+  },
+  "dev": {
+    "clips": 57,
+    "seconds": 1110.51,
+    "speakers": {
+      "speaker_01": 57
+    }
+  },
+  "test": {
+    "clips": 89,
+    "seconds": 1507.64,
+    "speakers": {
+      "speaker_05": 89
+    }
+  },
+  "rejected": {
+    "outside_duration_range": 35
+  },
+  "source_revision": "4f2b76a43db5b71a047cf22512f0d234af02c83a"
+}
